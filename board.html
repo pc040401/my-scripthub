@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게임 스크립트 공유 게시판</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 상단 바 -->
+    <div class="navbar">
+        <h1>Script Hub</h1>
+        <div class="user-info" id="openProfileBtn">👤 <strong id="topUsername">개발자친구</strong> 님 환영합니다</div>
+    </div>
+
+    <!-- 메인 레이아웃 -->
+    <div class="main-container">
+        <div class="sidebar">
+            <h3>🎮 게임 카테고리</h3>
+            <ul class="category-list">
+                <li class="active">전체 보기</li>
+                <li>로블록스 (Roblox)</li>
+                <li>유니티 (Unity)</li>
+                <li>마인크래프트 (MC)</li>
+                <li>기타 스크립트</li>
+            </ul>
+        </div>
+
+        <div class="content-area">
+            <div class="top-tools">
+                <div class="search-box"><input type="text" placeholder="원하는 스크립트나 키워드를 검색하세요..." /></div>
+                <button class="btn-write" id="openModalBtn">스크립트 공유하기</button>
+            </div>
+            <div class="script-list">
+                <div class="script-card">
+                    <div class="card-header"><span class="game-tag">로블록스</span><span class="card-date">2026-06-30</span></div>
+                    <div class="card-title">자동 파밍 및 무한 점프 스크립트 공유</div>
+                    <div class="card-desc">신작 RPG 게임에서 쓸 수 있는 골드 자동 파밍 스크립트입니다. 감지 차단 패치가 적용되어 안전합니다.</div>
+                    <div class="code-preview">while wait(1) do game.Players.LocalPlayer.Character.HumanoidRootPart...</div>
+                </div>
+                <div class="script-card">
+                    <div class="card-header"><span class="game-tag">유니티</span><span class="card-date">2026-06-29</span></div>
+                    <div class="card-title">C# 2D 캐릭터 부드러운 이동 물리 소스코드</div>
+                    <div class="card-desc">Rigidbody2D를 활용하여 미끄러짐 없이 부드럽게 좌우 이동 및 점프를 구현하는 스크립트입니다.</div>
+                    <div class="code-preview">void Update() { float moveX = Input.GetAxisRaw("Horizontal"); ...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 글쓰기 팝업 창 -->
+    <div id="writeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">새 스크립트 공유하기</div>
+            <form id="writeForm" class="modal-form">
+                <select id="scriptGame" required>
+                    <option value="로블록스">로블록스 (Roblox)</option>
+                    <option value="유니티">유니티 (Unity)</option>
+                    <option value="마인크래프트">마인크래프트 (MC)</option>
+                    <option value="기타">기타 스크립트</option>
+                </select>
+                <input type="text" id="scriptTitle" placeholder="제목을 입력하세요" required />
+                <textarea id="scriptDesc" placeholder="스크립트에 대한 간단한 설명을 적어주세요" required></textarea>
+                <textarea id="scriptCode" placeholder="여기에 소스코드를 붙여넣으세요" required></textarea>
+                <div class="modal-buttons">
+                    <button type="button" class="btn-cancel" id="closeModalBtn">취소</button>
+                    <button type="submit" class="btn-submit">올리기</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 개인정보 설정 팝업 창 -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content" style="width: 400px;">
+            <div class="modal-header" id="profileModalHeader">초기 프로필 설정</div>
+            <p id="profileNotice" style="font-size: 0.85rem; color: #cc3333; text-align: center; margin-top: -15px; margin-bottom: 15px; font-weight: bold;">⚠️ 사이트 이용을 위해 먼저 닉네임을 설정해 주세요!</p>
+            <div class="profile-avatar">👤</div>
+            <form id="profileForm" class="modal-form">
+                <div style="font-size: 0.85rem; color: #666; margin-bottom: -10px;">사용할 닉네임</div>
+                <input type="text" id="editUsername" value="" placeholder="닉네임을 입력하세요" required />
+                <div style="font-size: 0.85rem; color: #666; margin-bottom: -10px;">이메일 계정</div>
+                <input type="email" value="user@example.com" disabled style="background-color: #f9f9f9; color: #999; cursor: not-allowed;" />
+                <div class="modal-buttons">
+                    <button type="button" class="btn-cancel" id="closeProfileBtn" style="display: none;">닫기</button>
+                    <button type="submit" class="btn-submit" style="width: 100%;">설정 완료하고 시작하기</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 스크립트 상세 보기 팝업 창 -->
+    <div id="viewModal" class="modal">
+        <div class="modal-content" style="width: 600px;">
+            <div class="modal-header" id="viewTitle" style="text-align: left; margin-bottom: 5px;">스크립트 제목</div>
+            <div style="margin-bottom: 15px;"><span class="game-tag" id="viewGame">게임</span></div>
+            <div id="viewDesc" style="font-size: 0.95rem; color: #555; line-height: 1.5; margin-bottom: 20px; white-space: pre-wrap;">설명</div>
+            <div style="font-size: 0.85rem; color: #666; margin-bottom: 5px; font-weight: bold;">소스코드</div>
+            <textarea id="viewCode" readonly style="font-family: 'Consolas', monospace; background-color: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; width: 100%; height: 180px; resize: none; outline: none; margin-bottom: 15px;"></textarea>
+            <div class="modal-buttons">
+                <button type="button" class="btn-submit" id="copyCodeBtn" style="background-color: #492b8d;">코드 복사</button>
+                <button type="button" class="btn-cancel" id="closeViewBtn">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 💡 아래 한 줄이 방금 만든 script.js 파일과 조립해 주는 기적의 연결 코드입니다 -->
+    <script src="script.js"></script>
+</body>
+</html>
