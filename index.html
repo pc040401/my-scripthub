@@ -4,103 +4,47 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>로그인 및 회원가입</title>
-    <link href="https://googleapis.com" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans KR', sans-serif; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
         body { background: linear-gradient(135deg, #cfd9df, #e2ebf0); display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
-        .container { background-color: #fff; border-radius: 30px; box-shadow: 0 14px 28px rgba(0,0,0,0.1), 0 10px 10px rgba(0,0,0,0.1); position: relative; overflow: hidden; width: 768px; max-width: 100%; min-height: 520px; }
-        .form-container { position: absolute; top: 0; height: 100%; transition: all 0.6s ease-in-out; width: 50%; }
-        .sign-in-container { left: 0; z-index: 2; }
-        .sign-up-container { left: 0; opacity: 0; z-index: 1; }
-        form { background-color: #ffffff; display: flex; align-items: center; justify-content: center; flex-direction: column; padding: 0 40px; height: 100%; text-align: center; }
-        h1 { font-weight: 700; font-size: 2rem; margin-bottom: 15px; }
-        .btn-google { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 45px; background: #fff; border: 1px solid #dadce0; border-radius: 8px; color: #3c4043; font-size: 14px; font-weight: 700; cursor: pointer; margin-bottom: 15px; }
-        .btn-google:hover { background: #f8fafc; }
-        .google-icon { width: 18px; height: 18px; }
+        .container { background: #fff; border-radius: 30px; box-shadow: 0 14px 28px rgba(0,0,0,0.1); display: flex; width: 700px; min-height: 480px; overflow: hidden; }
+        .login-section { padding: 50px; width: 60%; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        h1 { font-weight: 700; font-size: 2rem; margin-bottom: 20px; }
+        .btn-google { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 45px; background: #fff; border: 1px solid #dadce0; border-radius: 8px; font-weight: bold; cursor: pointer; margin-bottom: 15px; }
         .divider { display: flex; align-items: center; width: 100%; color: #ccc; font-size: 12px; margin-bottom: 15px; }
         .divider::before, .divider::after { content: ""; flex: 1; background: #eee; height: 1px; margin: 0 10px; }
         .input-group { width: 100%; margin-bottom: 10px; }
-        .input-group input { background-color: #f3eee9; border: none; padding: 12px 15px; width: 100%; border-radius: 8px; font-size: 14px; outline: none; }
-        .forgot-password { color: #666; font-size: 13px; text-decoration: none; margin: 5px 0 15px 0; }
-        .btn-main { border-radius: 8px; border: none; background-color: #3f227b; color: #fff; font-size: 14px; font-weight: bold; width: 100%; height: 45px; cursor: pointer; }
-        .overlay-container { position: absolute; top: 0; left: 50%; width: 50%; height: 100%; overflow: hidden; transition: transform 0.6s ease-in-out; z-index: 100; }
-        .overlay { background: linear-gradient(to right, #492b8d, #2e185c); color: #ffffff; position: relative; left: -100%; height: 100%; width: 200%; transform: translateX(0); transition: transform 0.6s ease-in-out; }
-        .overlay-panel { position: absolute; display: flex; align-items: center; justify-content: center; flex-direction: column; padding: 0 40px; text-align: center; top: 0; height: 100%; width: 50%; transition: transform 0.6s ease-in-out; }
-        .overlay-left { transform: translateX(-20%); }
-        .overlay-right { right: 0; border-top-left-radius: 120px; }
-        h2 { font-size: 1.7rem; font-weight: 700; margin-bottom: 15px; line-height: 1.4; }
-        p { font-size: 13px; line-height: 22px; margin-bottom: 30px; opacity: 0.9; word-break: keep-all; }
-        .btn-sub { background: transparent; border: 1px solid #fff; color: #fff; border-radius: 8px; font-size: 14px; font-weight: bold; padding: 12px 45px; cursor: pointer; }
-        .container.right-panel-active .sign-in-container { transform: translateX(100%); }
-        .container.right-panel-active .sign-up-container { transform: translateX(100%); opacity: 1; z-index: 5; animation: show 0.6s; }
-        .container.right-panel-active .overlay-container { transform: translateX(-100%); }
-        .container.right-panel-active .overlay { transform: translateX(50%); }
-        .container.right-panel-active .overlay-left { transform: translateX(0); border-top-right-radius: 120px; }
-        .container.right-panel-active .overlay-right { transform: translateX(20%); }
-        @keyframes show { 0%, 49.99% { opacity: 0; z-index: 1; } 50%, 100% { opacity: 1; z-index: 5; } }
+        .input-group input { background: #f3eee9; border: none; padding: 12px 15px; width: 100%; border-radius: 8px; outline: none; }
+        .forgot-password { color: #666; font-size: 13px; text-decoration: none; margin: 5px 0 15px 0; cursor: pointer; }
+        .btn-main { border-radius: 8px; border: none; background: #3f227b; color: #fff; font-weight: bold; width: 100%; height: 45px; cursor: pointer; }
+        .overlay-section { background: linear-gradient(to right, #492b8d, #2e185c); color: #fff; width: 40%; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 30px; text-align: center; }
+        h2 { font-size: 1.5rem; margin-bottom: 15px; }
+        p { font-size: 13px; line-height: 1.5; opacity: 0.9; }
     </style>
 </head>
 <body>
-    <div class="container" id="container">
-        <!-- 회원가입 구역 -->
-        <div class="form-container sign-up-container">
-            <form action="#" onsubmit="alert('가입 완료'); return false;">
-                <h1>계정 생성</h1>
-                <button type="button" class="btn-google google-login-action">
-                    <svg class="google-icon" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.53-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-8.83z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.11 0-5.74-2.11-6.68-4.96H1.21v3.15C3.18 21.88 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.32 14.24A7.16 7.16 0 0 1 5 12c0-.79.13-1.57.32-2.34V6.51H1.21A11.94 11.94 0 0 0 0 12c0 1.92.45 3.74 1.21 5.39l4.11-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.18 2.12 1.21 6.51l4.11 3.15c.94-2.85 3.57-4.96 6.68-4.96z"/></svg>
-                    Google 계정으로 가입
-                </button>
-                <div class="divider">또는</div>
-                <div class="input-group"><input type="text" placeholder="닉네임" required /></div>
+    <div class="container">
+        <div class="login-section">
+            <h1>로그인</h1>
+            <button type="button" class="btn-google google-login-action">Google 계정으로 로그인</button>
+            <div class="divider">또는 이메일 로그인</div>
+            <form id="loginForm" style="width:100%;">
                 <div class="input-group"><input type="email" placeholder="이메일 주소" required /></div>
                 <div class="input-group"><input type="password" placeholder="비밀번호" required /></div>
-                <button class="btn-main">가입하기</button>
-            </form>
-        </div>
-        <!-- 로그인 구역 -->
-        <div class="form-container sign-in-container">
-            <form id="loginForm">
-                <h1>로그인</h1>
-                <button type="button" class="btn-google google-login-action">
-                    <svg class="google-icon" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.53-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-8.83z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.11 0-5.74-2.11-6.68-4.96H1.21v3.15C3.18 21.88 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.32 14.24A7.16 7.16 0 0 1 5 12c0-.79.13-1.57.32-2.34V6.51H1.21A11.94 11.94 0 0 0 0 12c0 1.92.45 3.74 1.21 5.39l4.11-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.18 2.12 1.21 6.51l4.11 3.15c.94-2.85 3.57-4.96 6.68-4.96z"/></svg>
-                    Google 계정으로 로그인
-                </button>
-                <div class="divider">또는 이메일 로그인</div>
-                <div class="input-group"><input type="email" placeholder="이메일 주소" required /></div>
-                <div class="input-group"><input type="password" placeholder="비밀번호" required /></div>
-                <a href="#" class="forgot-password">비밀번호를 잊으셨나요?</a>
+                <div class="forgot-password" id="forgotBtn">비밀번호를 잊으셨나요?</div>
                 <button type="submit" class="btn-main">로그인</button>
             </form>
         </div>
-        <!-- 안내 구역 -->
-        <div class="overlay-container">
-            <div class="overlay">
-                <div class="overlay-panel overlay-left">
-                    <h2>이미 계정이 있나요?</h2>
-                    <p>가입하신 정보로 로그인하여 커뮤니티 활동을 이어가세요.</p>
-                    <button class="btn-sub" id="signIn">로그인으로 이동</button>
-                </div>
-                <div class="overlay-panel overlay-right">
-                    <h2>안녕하세요!<br>windows봇 코드 공유 사이트에요.</h2>
-                    <p>계정이 없으신가요? 가입 후 멋진 게임 스크립트를 공유해 보세요.</p>
-                    <button class="btn-sub" id="signUp">회원가입</button>
-                </div>
-            </div>
+        <div class="overlay-section">
+            <h2>Script Hub</h2>
+            <p>windows봇 코드 공유 사이트입니다. 구글 로그인 후 멋진 스크립트를 공유하세요!</p>
         </div>
     </div>
-        <!-- ⚠️ index.html 맨 아래 기존 <script> 자리에 덮어씌울 진짜 서버 코드 -->
-    <!-- 구글 파이어베이스 서버 모듈 불러오기 -->
+
     <script type="module">
         import { initializeApp } from "https://gstatic.com";
-        import { 
-            getAuth, 
-            GoogleAuthProvider, 
-            signInWithPopup, 
-            signInWithEmailAndPassword,
-            sendPasswordResetEmail 
-        } from "https://gstatic.com";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, sendPasswordResetEmail } from "https://gstatic.com";
 
-        // 🔑 구글 파이어베이스 연동 키
         const firebaseConfig = {
             apiKey: "AIzaSyBTUwMhGhSQ4nxAJcufX8BNHRGTYYFBFI",
             authDomain: "://firebaseapp.com",
@@ -111,29 +55,19 @@
             measurementId: "G-EH8C3DY7ET"
         };
 
-        // 시스템 초기 가동
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const provider = new GoogleAuthProvider();
 
-        const container = document.getElementById('container');
-
-        // 슬라이드 화면 전환 기능
-        document.getElementById('signUp').addEventListener('click', () => container.classList.add("right-panel-active"));
-        document.getElementById('signIn').addEventListener('click', () => container.classList.remove("right-panel-active"));
-
-        // 일반 이메일 로그인 요청 처리
         document.getElementById('loginForm').addEventListener('submit', (e) => {
             e.preventDefault();
             const email = e.target.querySelector('input[type="email"]').value;
             const password = e.target.querySelector('input[type="password"]').value;
-
             signInWithEmailAndPassword(auth, email, password)
                 .then(() => { window.location.href = 'board.html'; })
-                .catch(() => { alert("로그인 실패: 이메일 또는 비밀번호를 확인해 주세요."); });
+                .catch(() => { alert("로그인 실패: 정보를 확인해 주세요."); });
         });
 
-        // ✨ 진짜 구글 팝업 로그인 연동 기능
         document.querySelectorAll('.google-login-action').forEach(btn => {
             btn.addEventListener('click', () => {
                 signInWithPopup(auth, provider)
@@ -142,14 +76,12 @@
             });
         });
 
-        // 진짜 비밀번호 재설정 이메일 발송 기능
-        document.querySelector('.forgot-password').addEventListener('click', (e) => {
-            e.preventDefault();
+        document.getElementById('forgotBtn').addEventListener('click', () => {
             const userEmail = prompt("비밀번호를 재설정할 이메일 주소를 입력해 주세요:");
             if (userEmail) {
                 sendPasswordResetEmail(auth, userEmail)
-                    .then(() => { alert(`${userEmail} 계정으로 링크를 보냈습니다. 메일함을 확인하세요!`); })
-                    .catch(() => { alert("등록되지 않은 이메일이거나 발송에 실패했습니다."); });
+                    .then(() => { alert("재설정 링크를 보냈습니다. 메일함을 확인하세요!"); })
+                    .catch(() => { alert("발송에 실패했습니다."); });
             }
         });
     </script>
